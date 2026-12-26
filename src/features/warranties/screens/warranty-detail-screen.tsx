@@ -8,7 +8,7 @@ import { Alert, ScrollView, StyleSheet } from 'react-native';
 import { formatDate, todayIso } from '@/shared/lib/date';
 import { Button, radius, spacing, Text, useTheme } from '@/shared/ui';
 
-import { statusLabel } from '../components/warranty-row';
+import { STATUS_TONE, statusLabel } from '../components/warranty-row';
 import { receiptUri } from '../data/receipt-files';
 import { getWarranty } from '../data/warranty-repository';
 import { removeWarranty } from '../data/warranty-service';
@@ -31,6 +31,7 @@ export function WarrantyDetailScreen({ id }: { id: string }) {
     return <Text style={styles.content}>Bu kayıt bulunamadı.</Text>;
   }
 
+  const status = getStatus(warranty.expiresOn, todayIso());
   const photo = warranty.receiptFile ? receiptUri(warranty.receiptFile) : null;
 
   function onDelete(target: Warranty) {
@@ -54,7 +55,7 @@ export function WarrantyDetailScreen({ id }: { id: string }) {
       contentInsetAdjustmentBehavior="automatic"
     >
       <Text variant="title">{warranty.name}</Text>
-      <Text>{statusLabel(getStatus(warranty.expiresOn, todayIso()))}</Text>
+      <Text tone={STATUS_TONE[status.kind]}>{statusLabel(status)}</Text>
       <Text tone="muted">
         {`Alış: ${formatDate(warranty.purchasedOn)}\nBitiş: ${formatDate(warranty.expiresOn)}\nSüre: ${warranty.months} ay`}
         {warranty.store ? `\nMağaza: ${warranty.store}` : ''}
