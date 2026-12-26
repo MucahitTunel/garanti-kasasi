@@ -38,9 +38,6 @@ export function SettingsScreen() {
         <Text variant="title" accessibilityRole="header">
           Ayarlar
         </Text>
-        <Text variant="heading" accessibilityRole="header">
-          Güvenlik
-        </Text>
         <View style={styles.row}>
           <Text style={styles.grow}>Uygulama kilidi</Text>
           <Switch
@@ -50,24 +47,12 @@ export function SettingsScreen() {
             onValueChange={lock.change}
           />
         </View>
-        <Text variant="caption" tone="muted">
-          Açıkken uygulamaya girmek için telefonunun kilidini kullanırsın.
-        </Text>
-        <Text variant="heading" accessibilityRole="header">
-          Pro
-        </Text>
         {isPro ? (
           <Text tone="primary">Pro etkin: sınırsız kayıt, reklamsız.</Text>
         ) : (
           <Button title="Pro'ya geç" onPress={onUpgrade} />
         )}
         <Button kind="plain" title="Satın almayı geri yükle" onPress={onRestore} />
-        <Text variant="heading" accessibilityRole="header">
-          Gizlilik
-        </Text>
-        <Text variant="caption" tone="muted">
-          Kayıtların yalnız bu telefonda durur. Uygulamayı silersen kayıtların da silinir.
-        </Text>
         <Button
           kind="plain"
           title="Reklam gizliliği"
