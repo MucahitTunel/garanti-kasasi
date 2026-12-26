@@ -66,14 +66,16 @@ Paket ekleri sayesinde üçü aynı telefonda yan yana durur.
 ## Hat
 
 ```
-feat/* ──PR──> Policy + Quality ──> AI Review ──squash──> test ──> preview build / OTA
+feat/* ──PR──> Policy + Quality ──> AI Review ──squash──> dev ───> EAS çalışmaz, yerelde denenir
+dev ────PR──> aynı kontroller ─────> senin kararın ─merge─> test ──> preview build / OTA
 test ───PR──> aynı kontroller ─────> senin onayın ─merge──> main ──> production build / OTA
 ```
 
 - **AI Review**: Claude bulguları satıra yazar, kararı `scripts/review-verdict.js` verir. Bir `critical` varsa red ve merge kilidi; yoksa onay. Çıktı alınamazsa red. Kurallar `REVIEW.md`'de.
 - **Build mi OTA mı**: native fingerprint değiştiyse build, değişmediyse OTA. Native paket, izin, SDK, `eas.json` ve `app.json` sürümü fingerprint'i değiştirir; JS, metin ve doküman değiştirmez.
 - **Maestro** yerelde, kurulu preview uygulamasında çalışır (`maestro test .maestro`). EAS'taki `maestro` işi ücretli plan ister; planda yoksa workflow'un tamamı reddedilir.
-- `main` hiçbir zaman otomatik merge edilmez. `test` için `automerge` etiketi yeter.
+- `test` ve `main` hiçbir zaman otomatik merge edilmez. `dev` için `automerge` etiketi yeter.
+- **Yerel test**: telefonda development build kurulu olmalı. `dev`'e native değişiklik girerse yenisi alınır.
 
 ## Skill'ler
 

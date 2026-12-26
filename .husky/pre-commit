@@ -1,7 +1,7 @@
 branch=$(git symbolic-ref --short HEAD 2>/dev/null || true)
 if git rev-parse --verify HEAD >/dev/null 2>&1; then
   case "$branch" in
-    main | test)
+    main | test | dev)
       echo "✋ '$branch' korumalı. Önce dal aç: git switch -c feat/kisa-ad"
       exit 1
       ;;
