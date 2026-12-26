@@ -1,0 +1,21 @@
+appId: com.garantikasasi.app.preview
+name: Ürün ekle ve listede gör
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Garantilerim'
+    timeout: 30000
+- tapOn:
+    id: 'add-warranty'
+- tapOn:
+    id: 'name'
+- inputText: 'Kulaklik'
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: 'save-warranty'
+- tapOn:
+    id: 'save-warranty'
+- assertVisible: 'Garantilerim'
+- assertVisible: '.*Kulaklik.*'

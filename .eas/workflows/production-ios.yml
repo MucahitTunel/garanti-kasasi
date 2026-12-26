@@ -1,0 +1,46 @@
+name: Production (iOS)
+
+# Apple Developer hesabı ve imzalama hazır olunca workflow_dispatch yerine şunu yaz:
+#   push:
+#     branches: ['main']
+on:
+  workflow_dispatch: {}
+
+# Yarıda kesilen yayın olmasın: sıradaki bekler.
+concurrency:
+  group: production-ios
+  cancel_in_progress: false
+
+jobs:
+  fingerprint:
+    name: Native fingerprint
+    type: fingerprint
+    environment: production
+
+  find_build:
+    name: Uyumlu build ara
+    needs: [fingerprint]
+    type: get-build
+    params:
+      platform: ios
+      profile: production
+      fingerprint_hash: ${{ needs.fingerprint.outputs.ios_fingerprint_hash }}
+
+  build:
+    name: Production build
+    needs: [find_build]
+    if: ${{ !needs.find_build.outputs.build_id }}
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  update:
+    name: OTA (production)
+    needs: [find_build]
+    if: ${{ needs.find_build.outputs.build_id }}
+    type: update
+    environment: production
+    params:
+      platform: ios
+      channel: production

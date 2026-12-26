@@ -1,0 +1,44 @@
+name: Production (Android)
+
+on:
+  push:
+    branches: ['main']
+
+# Yarıda kesilen yayın olmasın: sıradaki bekler.
+concurrency:
+  group: production-android
+  cancel_in_progress: false
+
+jobs:
+  fingerprint:
+    name: Native fingerprint
+    type: fingerprint
+    environment: production
+
+  find_build:
+    name: Uyumlu build ara
+    needs: [fingerprint]
+    type: get-build
+    params:
+      platform: android
+      profile: production
+      fingerprint_hash: ${{ needs.fingerprint.outputs.android_fingerprint_hash }}
+
+  build:
+    name: Production build
+    needs: [find_build]
+    if: ${{ !needs.find_build.outputs.build_id }}
+    type: build
+    params:
+      platform: android
+      profile: production
+
+  update:
+    name: OTA (production)
+    needs: [find_build]
+    if: ${{ needs.find_build.outputs.build_id }}
+    type: update
+    environment: production
+    params:
+      platform: android
+      channel: production

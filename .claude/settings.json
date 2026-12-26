@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm run verify)",
+      "Bash(npm run lint)",
+      "Bash(npm run typecheck)",
+      "Bash(npm test *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Bash(git commit --no-verify *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(gh pr merge *)",
+      "Bash(npx eas-cli@latest build *)",
+      "Bash(npx eas-cli@latest submit *)",
+      "Bash(npx eas-cli@latest update *)",
+      "Bash(npx eas-cli@latest update:*)",
+      "Bash(npx eas-cli@latest workflow:run *)"
+    ]
+  },
+  "enabledPlugins": {
+    "expo@claude-plugins-official": true,
+    "revenuecat@RevenueCat": true
+  },
+  "extraKnownMarketplaces": {
+    "RevenueCat": {
+      "source": {
+        "source": "github",
+        "repo": "RevenueCat/ai-toolkit"
+      }
+    }
+  }
+}

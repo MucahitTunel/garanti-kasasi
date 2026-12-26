@@ -1,0 +1,22 @@
+name: Google Play gönder (Android)
+
+# İlk yükleme Play Console'dan elle yapılır, sonrası buradan.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  latest:
+    name: Son production build
+    type: get-build
+    params:
+      platform: android
+      profile: production
+
+  submit:
+    name: Internal track
+    needs: [latest]
+    if: ${{ needs.latest.outputs.build_id }}
+    type: submit
+    params:
+      build_id: ${{ needs.latest.outputs.build_id }}
+      profile: production

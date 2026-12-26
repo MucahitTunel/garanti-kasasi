@@ -1,0 +1,64 @@
+name: Preview (Android)
+
+on:
+  push:
+    branches: ['test']
+
+concurrency:
+  group: preview-android
+  cancel_in_progress: true
+
+jobs:
+  fingerprint:
+    name: Native fingerprint
+    type: fingerprint
+    environment: preview
+
+  find_build:
+    name: Uyumlu build ara
+    needs: [fingerprint]
+    type: get-build
+    params:
+      platform: android
+      profile: preview
+      fingerprint_hash: ${{ needs.fingerprint.outputs.android_fingerprint_hash }}
+
+  build:
+    name: Preview build
+    needs: [find_build]
+    if: ${{ !needs.find_build.outputs.build_id }}
+    type: build
+    params:
+      platform: android
+      profile: preview
+
+  update:
+    name: OTA (preview)
+    needs: [find_build]
+    if: ${{ needs.find_build.outputs.build_id }}
+    type: update
+    environment: preview
+    params:
+      platform: android
+      channel: preview
+
+  # Native aynıysa yeni JS'i mevcut APK'ya koyar; E2E için tam build harcanmaz.
+  repack:
+    name: E2E için paketle
+    needs: [find_build]
+    if: ${{ needs.find_build.outputs.build_id }}
+    type: repack
+    environment: preview
+    params:
+      build_id: ${{ needs.find_build.outputs.build_id }}
+
+  e2e:
+    name: Maestro
+    after: [build, repack]
+    if: ${{ needs.build.outputs.build_id || needs.repack.outputs.build_id }}
+    type: maestro
+    environment: preview
+    params:
+      build_id: ${{ needs.build.outputs.build_id || needs.repack.outputs.build_id }}
+      flow_path: ['.maestro/add-warranty.yaml']
+      retries: 1

@@ -1,0 +1,45 @@
+name: Preview (iOS)
+
+# Apple Developer hesabı ve imzalama hazır olunca workflow_dispatch yerine şunu yaz:
+#   push:
+#     branches: ['test']
+on:
+  workflow_dispatch: {}
+
+concurrency:
+  group: preview-ios
+  cancel_in_progress: true
+
+jobs:
+  fingerprint:
+    name: Native fingerprint
+    type: fingerprint
+    environment: preview
+
+  find_build:
+    name: Uyumlu build ara
+    needs: [fingerprint]
+    type: get-build
+    params:
+      platform: ios
+      profile: preview
+      fingerprint_hash: ${{ needs.fingerprint.outputs.ios_fingerprint_hash }}
+
+  build:
+    name: Preview build
+    needs: [find_build]
+    if: ${{ !needs.find_build.outputs.build_id }}
+    type: build
+    params:
+      platform: ios
+      profile: preview
+
+  update:
+    name: OTA (preview)
+    needs: [find_build]
+    if: ${{ needs.find_build.outputs.build_id }}
+    type: update
+    environment: preview
+    params:
+      platform: ios
+      channel: preview

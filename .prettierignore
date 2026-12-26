@@ -1,0 +1,11 @@
+node_modules
+.expo
+dist
+coverage
+ios
+android
+package-lock.json
+AGENTS.md
+expo-env.d.ts
+assets
+.claude/skills/google-mobile-ads-*

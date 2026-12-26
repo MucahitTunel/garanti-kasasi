@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "google-mobile-ads-validate": {
+      "commit": "89b3b354b947a4a19d5f729591f52c4542526eb4",
+      "computedHash": "7c21d9844109e5bf7d7b9573843b6fdfc8fe6c2f265221bd03f38a276072965b",
+      "skillPath": "skills/ads/google-mobile-ads-validate/SKILL.md",
+      "source": "google/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
