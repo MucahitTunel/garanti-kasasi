@@ -54,7 +54,9 @@ export function WarrantyDetailScreen({ id }: { id: string }) {
       contentContainerStyle={styles.content}
       contentInsetAdjustmentBehavior="automatic"
     >
-      <Text variant="title">{warranty.name}</Text>
+      <Text variant="title" accessibilityRole="header">
+        {warranty.name}
+      </Text>
       <Text tone={STATUS_TONE[status.kind]}>{statusLabel(status)}</Text>
       <Text tone="muted">
         {`Alış: ${formatDate(warranty.purchasedOn)}\nBitiş: ${formatDate(warranty.expiresOn)}\nSüre: ${warranty.months} ay`}
