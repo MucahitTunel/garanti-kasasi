@@ -45,6 +45,11 @@ export function WarrantyListScreen() {
                 {`${items.length} kayıt · ${summary.active + summary.expiring} geçerli · ${summary.expired} süresi dolmuş`}
               </Text>
             ) : null}
+            {summary.expiring > 0 ? (
+              <Text variant="caption" tone="warning">
+                {`${summary.expiring} ürünün garantisi 30 gün içinde bitiyor.`}
+              </Text>
+            ) : null}
           </View>
         }
         ListEmptyComponent={
