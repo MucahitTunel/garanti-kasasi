@@ -54,7 +54,7 @@ export function SettingsScreen() {
           Açıkken uygulamaya girmek için telefonunun kilidini kullanırsın.
         </Text>
         <Text variant="heading" accessibilityRole="header">
-          Pro
+          Pro sürüm
         </Text>
         {isPro ? (
           <Text tone="primary">Pro etkin: sınırsız kayıt, reklamsız.</Text>
