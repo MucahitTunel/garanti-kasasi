@@ -19,6 +19,8 @@ git remote add origin <repo>
 git push -u origin main
 git switch -c test
 git push -u origin test
+git switch -c dev
+git push -u origin dev
 ```
 
 `git push` sırasında hook tip kontrolü ve testleri çalıştırır.
@@ -26,9 +28,9 @@ git push -u origin test
 **Settings > General > Pull Requests**
 
 - Allow squash merging: açık, varsayılan mesaj **Pull request title**
-- Allow merge commits: açık (`test` → `main` için)
+- Allow merge commits: açık (`dev` → `test` ve `test` → `main` için)
 - Allow auto-merge: açık
-- Automatically delete head branches: açık (`test` koruma kuralıyla silinmekten korunur)
+- Automatically delete head branches: açık (`dev` ve `test` koruma kuralıyla silinmekten korunur; kural yoksa `dev` ilk `dev` → `test` merge'ünde silinir)
 
 **Settings > Actions > General**
 
@@ -41,12 +43,13 @@ git push -u origin test
 
 **Issues > Labels**: `automerge` etiketini oluştur.
 
-**Settings > Rules > Rulesets**: hedef `main` ve `test`
+**Settings > Rules > Rulesets**: hedef `main`, `test` ve `dev`
 
 - Restrict deletions, Block force pushes
 - Require a pull request before merging: 1 onay, "Dismiss stale approvals" açık
+- Allowed merge methods: `dev` için yalnız **Squash**, `test` ve `main` için yalnız **Merge**
 - Require status checks: `Policy`, `Quality`, `AI Review` (ilk PR çalıştıktan sonra listede çıkar)
-- "Require branches to be up to date": kapalı (`main` merge commit'leri `test`'i hep geride gösterir)
+- "Require branches to be up to date": kapalı (merge commit'leri `dev` ve `test`'i hep geride gösterir)
 - "Require linear history": kapalı
 
 Kendi PR'ını onaylayamazsın; 1 onayı AI Review'un botu verir. Onu kaldırırsan onay sayısını 0 yap.

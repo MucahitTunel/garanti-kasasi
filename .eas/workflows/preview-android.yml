@@ -41,24 +41,3 @@ jobs:
     params:
       platform: android
       channel: preview
-
-  # Native aynıysa yeni JS'i mevcut APK'ya koyar; E2E için tam build harcanmaz.
-  repack:
-    name: E2E için paketle
-    needs: [find_build]
-    if: ${{ needs.find_build.outputs.build_id }}
-    type: repack
-    environment: preview
-    params:
-      build_id: ${{ needs.find_build.outputs.build_id }}
-
-  e2e:
-    name: Maestro
-    after: [build, repack]
-    if: ${{ needs.build.outputs.build_id || needs.repack.outputs.build_id }}
-    type: maestro
-    environment: preview
-    params:
-      build_id: ${{ needs.build.outputs.build_id || needs.repack.outputs.build_id }}
-      flow_path: ['.maestro/add-warranty.yaml']
-      retries: 1

@@ -5,7 +5,7 @@ description: Değişiklikleri Conventional Commits kurallarıyla commit eder. Ku
 
 # Commit
 
-1. `git status` ve `git diff` ile değişikliğe bak. Dal `main` veya `test` ise önce `git switch -c feat/kisa-ad` (hata düzeltmesinde `fix/`, bakımda `chore/`).
+1. `git status` ve `git diff` ile değişikliğe bak. Dal `main`, `test` veya `dev` ise önce `git switch -c feat/kisa-ad` (hata düzeltmesinde `fix/`, bakımda `chore/`).
 2. Farklı amaçlı değişiklikleri ayrı commit'lere böl. Dosyaları adıyla ekle; `git add -A` kullanma. `.env*`, anahtar ve `google-service-account.json` eklenmez.
 3. Mesajı yaz ve commit et. Hook hata verirse sebebi düzelt, yeniden dene. `--no-verify` yok.
 
