@@ -65,6 +65,7 @@ export function NewWarrantyScreen() {
         value={draft.purchasedOn}
         onChangeText={set('purchasedOn')}
         error={errors.purchasedOn}
+        hint="Fişin üzerindeki tarihi yaz."
         keyboardType="numbers-and-punctuation"
       />
       <Field
@@ -72,6 +73,7 @@ export function NewWarrantyScreen() {
         value={draft.months}
         onChangeText={set('months')}
         error={errors.months}
+        hint="2 yıl için 24 yaz."
         keyboardType="number-pad"
       />
       {photo.uri ? (
