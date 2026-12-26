@@ -10,7 +10,7 @@ import { Button, spacing, Text, useTheme } from '@/shared/ui';
 
 import { WarrantyRow } from '../components/warranty-row';
 import { countWarranties } from '../data/warranty-repository';
-import { canAddWarranty } from '../domain/warranty';
+import { canAddWarranty, EXPIRING_SOON_DAYS } from '../domain/warranty';
 import { summarize } from '../domain/warranty-summary';
 import { useWarranties } from '../hooks/use-warranties';
 
@@ -47,7 +47,7 @@ export function WarrantyListScreen() {
             ) : null}
             {summary.expiring > 0 ? (
               <Text variant="caption" tone="warning">
-                {`${summary.expiring} ürünün garantisi 30 gün içinde bitiyor.`}
+                {`${summary.expiring} ürünün garantisi ${EXPIRING_SOON_DAYS} gün içinde bitiyor.`}
               </Text>
             ) : null}
           </View>
