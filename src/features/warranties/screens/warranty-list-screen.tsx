@@ -42,7 +42,7 @@ export function WarrantyListScreen() {
             </Text>
             {items.length > 0 ? (
               <Text variant="caption" tone="muted">
-                {`${items.length} kayıt · ${summary.active + summary.expiring} geçerli · ${summary.expired} süresi dolmuş`}
+                {`${items.length} ürün · ${summary.active + summary.expiring} garantide · ${summary.expired} süresi dolmuş`}
               </Text>
             ) : null}
             {summary.expiring > 0 ? (
@@ -73,6 +73,6 @@ export function WarrantyListScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   list: { padding: spacing.md, gap: spacing.sm, flexGrow: 1 },
-  header: { gap: spacing.xs },
+  header: { gap: spacing.xs, marginBottom: spacing.sm },
   footer: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
 });
