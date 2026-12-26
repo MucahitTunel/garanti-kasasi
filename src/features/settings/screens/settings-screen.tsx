@@ -67,7 +67,7 @@ export function SettingsScreen() {
         />
         {!isProduction ? (
           <Link href="/lab">
-            <Text tone="primary">Lab ekranı</Text>
+            <Text tone="primary">Lab ekranı (OTA denemesi)</Text>
           </Link>
         ) : null}
         <Text variant="caption" tone="muted">
