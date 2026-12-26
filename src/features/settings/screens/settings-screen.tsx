@@ -45,6 +45,7 @@ export function SettingsScreen() {
           <Text style={styles.grow}>Uygulama kilidi</Text>
           <Switch
             accessibilityLabel="Uygulama kilidi"
+            accessibilityHint="Açıkken uygulamaya girmek için telefonunun kilidini kullanırsın."
             value={lock.enabled === true}
             disabled={lock.enabled === null}
             onValueChange={lock.change}
