@@ -3,12 +3,12 @@ import { useRouter } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { formatDate, todayIso } from '@/shared/lib/date';
 import { Button, radius, spacing, Text, useTheme } from '@/shared/ui';
 
-import { statusLabel } from '../components/warranty-row';
+import { STATUS_TONE, statusLabel } from '../components/warranty-row';
 import { receiptUri } from '../data/receipt-files';
 import { getWarranty } from '../data/warranty-repository';
 import { removeWarranty } from '../data/warranty-service';
@@ -28,9 +28,19 @@ export function WarrantyDetailScreen({ id }: { id: string }) {
 
   if (warranty === undefined) return null;
   if (warranty === null) {
-    return <Text style={styles.content}>Bu kayıt bulunamadı.</Text>;
+    return (
+      <View style={[styles.screen, styles.content, { backgroundColor: theme.background }]}>
+        <Text>Bu kayıt bulunamadı. Silinmiş olabilir.</Text>
+        <Button
+          kind="plain"
+          title="Listeye dön"
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        />
+      </View>
+    );
   }
 
+  const status = getStatus(warranty.expiresOn, todayIso());
   const photo = warranty.receiptFile ? receiptUri(warranty.receiptFile) : null;
 
   function onDelete(target: Warranty) {
@@ -53,10 +63,12 @@ export function WarrantyDetailScreen({ id }: { id: string }) {
       contentContainerStyle={styles.content}
       contentInsetAdjustmentBehavior="automatic"
     >
-      <Text variant="title">{warranty.name}</Text>
-      <Text>{statusLabel(getStatus(warranty.expiresOn, todayIso()))}</Text>
+      <Text variant="title" accessibilityRole="header">
+        {warranty.name}
+      </Text>
+      <Text tone={STATUS_TONE[status.kind]}>{statusLabel(status)}</Text>
       <Text tone="muted">
-        {`Alış: ${formatDate(warranty.purchasedOn)}\nBitiş: ${formatDate(warranty.expiresOn)}`}
+        {`Alış: ${formatDate(warranty.purchasedOn)}\nBitiş: ${formatDate(warranty.expiresOn)}\nSüre: ${warranty.months} ay`}
         {warranty.store ? `\nMağaza: ${warranty.store}` : ''}
       </Text>
       {photo ? (
@@ -82,6 +94,7 @@ export function WarrantyDetailScreen({ id }: { id: string }) {
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1 },
   content: { padding: spacing.md, gap: spacing.md },
   photo: { height: 360, borderRadius: radius.md },
 });
