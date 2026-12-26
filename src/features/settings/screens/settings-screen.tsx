@@ -50,6 +50,9 @@ export function SettingsScreen() {
             onValueChange={lock.change}
           />
         </View>
+        <Text variant="caption" tone="muted">
+          Açıkken uygulamaya girmek için telefonunun kilidini kullanırsın.
+        </Text>
         <Text variant="heading" accessibilityRole="header">
           Pro
         </Text>
