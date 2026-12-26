@@ -42,7 +42,7 @@ export function WarrantyListScreen() {
             </Text>
             {items.length > 0 ? (
               <Text variant="caption" tone="muted">
-                {`${items.length} kayıt · ${summary.active + summary.expiring} geçerli · ${summary.expired} süresi dolmuş`}
+                {`${items.length} kayıt · ${summary.active + summary.expiring} geçerli${summary.expired > 0 ? ` · ${summary.expired} süresi dolmuş` : ''}`}
               </Text>
             ) : null}
             {summary.expiring > 0 ? (
