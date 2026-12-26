@@ -57,7 +57,7 @@ export function WarrantyListScreen() {
             <Text tone="muted">
               {status === 'error'
                 ? 'Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.'
-                : 'Henüz kayıt yok. İlk ürününü ekle, süresi bitmeden haber verelim.'}
+                : 'Henüz kayıt yok. Fişini ekle, garantin bitmeden haber verelim.'}
             </Text>
           )
         }
