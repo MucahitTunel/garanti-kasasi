@@ -31,6 +31,14 @@ export function canAddWarranty(count: number, isPro: boolean): boolean {
   return isPro || count < FREE_WARRANTY_LIMIT;
 }
 
+/** Form doldurulurken gösterilecek bitiş tarihi; tarih veya süre geçersizse null. */
+export function previewExpiry(
+  draft: Pick<WarrantyDraft, 'purchasedOn' | 'months'>,
+): IsoDate | null {
+  const parsed = parseDraft({ ...draft, name: '-', store: '' });
+  return parsed.ok ? parsed.value.expiresOn : null;
+}
+
 export function parseDraft(
   draft: WarrantyDraft,
 ): { ok: true; value: NewWarranty } | { ok: false; errors: DraftErrors } {

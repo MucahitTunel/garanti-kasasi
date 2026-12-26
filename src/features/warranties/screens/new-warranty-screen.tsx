@@ -5,11 +5,16 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet } from 'react-native';
 
-import { todayIso } from '@/shared/lib/date';
-import { Button, Field, radius, spacing, useTheme } from '@/shared/ui';
+import { formatDate, todayIso } from '@/shared/lib/date';
+import { Button, Field, radius, spacing, Text, useTheme } from '@/shared/ui';
 
 import { createWarranty } from '../data/warranty-service';
-import { parseDraft, type DraftErrors, type WarrantyDraft } from '../domain/warranty';
+import {
+  parseDraft,
+  previewExpiry,
+  type DraftErrors,
+  type WarrantyDraft,
+} from '../domain/warranty';
 import { useReceiptPhoto } from '../hooks/use-receipt-photo';
 
 export function NewWarrantyScreen() {
@@ -25,6 +30,7 @@ export function NewWarrantyScreen() {
     purchasedOn: todayIso(),
     months: '24',
   }));
+  const expiresOn = previewExpiry(draft);
   const set = (key: keyof WarrantyDraft) => (value: string) =>
     setDraft((prev) => ({ ...prev, [key]: value }));
 
@@ -65,6 +71,7 @@ export function NewWarrantyScreen() {
         value={draft.purchasedOn}
         onChangeText={set('purchasedOn')}
         error={errors.purchasedOn}
+        hint="Fişin üzerindeki tarihi yaz."
         keyboardType="numbers-and-punctuation"
       />
       <Field
@@ -72,8 +79,10 @@ export function NewWarrantyScreen() {
         value={draft.months}
         onChangeText={set('months')}
         error={errors.months}
+        hint="2 yıl için 24 yaz."
         keyboardType="number-pad"
       />
+      {expiresOn ? <Text tone="primary">{`Garanti bitişi: ${formatDate(expiresOn)}`}</Text> : null}
       {photo.uri ? (
         <Image
           source={photo.uri}

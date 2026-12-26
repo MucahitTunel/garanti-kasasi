@@ -11,7 +11,7 @@ export function statusLabel({ kind, daysLeft }: WarrantyStatus): string {
   return daysLeft === 0 ? 'Bugün bitiyor' : `${daysLeft} gün kaldı`;
 }
 
-const TONE = { active: 'primary', expiring: 'warning', expired: 'danger' } as const;
+export const STATUS_TONE = { active: 'primary', expiring: 'warning', expired: 'danger' } as const;
 
 export function WarrantyRow({ warranty }: { warranty: Warranty }) {
   const theme = useTheme();
@@ -34,7 +34,7 @@ export function WarrantyRow({ warranty }: { warranty: Warranty }) {
             {[warranty.store, formatDate(warranty.expiresOn)].filter(Boolean).join(' · ')}
           </Text>
         </View>
-        <Text variant="caption" tone={TONE[status.kind]}>
+        <Text variant="caption" tone={STATUS_TONE[status.kind]}>
           {statusLabel(status)}
         </Text>
       </Pressable>

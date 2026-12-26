@@ -3,9 +3,9 @@ import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { Text } from './text';
 import { radius, spacing, useTheme } from './theme';
 
-type Props = TextInputProps & { label: string; error?: string };
+type Props = TextInputProps & { label: string; error?: string; hint?: string };
 
-export function Field({ label, error, style, ...props }: Props) {
+export function Field({ label, error, hint, style, ...props }: Props) {
   const theme = useTheme();
   return (
     <View style={styles.wrap}>
@@ -14,6 +14,7 @@ export function Field({ label, error, style, ...props }: Props) {
       </Text>
       <TextInput
         accessibilityLabel={label}
+        accessibilityHint={hint}
         placeholderTextColor={theme.muted}
         {...props}
         style={[
@@ -29,6 +30,10 @@ export function Field({ label, error, style, ...props }: Props) {
       {error ? (
         <Text variant="caption" tone="danger" accessibilityLiveRegion="polite">
           {error}
+        </Text>
+      ) : hint ? (
+        <Text variant="caption" tone="muted">
+          {hint}
         </Text>
       ) : null}
     </View>
