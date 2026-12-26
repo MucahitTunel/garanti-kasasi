@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [test, main]
+    branches: [dev, test, main]
     types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
@@ -21,7 +21,7 @@ jobs:
       contents: read
       pull-requests: read
     steps:
-      - name: main yalnız test veya hotfix dalından beslenir
+      - name: Dal akışı (dev → test → main)
         env:
           BASE: ${{ github.base_ref }}
           HEAD: ${{ github.head_ref }}
@@ -30,6 +30,12 @@ jobs:
             case "$HEAD" in
               test | hotfix/*) ;;
               *) echo "::error::main'e yalnız test veya hotfix/* dalından PR açılabilir."; exit 1 ;;
+            esac
+          fi
+          if [ "$BASE" = "test" ]; then
+            case "$HEAD" in
+              dev | hotfix/*) ;;
+              *) echo "::error::test'e yalnız dev veya hotfix/* dalından PR açılabilir."; exit 1 ;;
             esac
           fi
       - uses: actions/checkout@v6
@@ -137,8 +143,8 @@ jobs:
   automerge:
     name: Auto-merge
     needs: [ai-review]
-    # main hiçbir zaman otomatik merge edilmez.
-    if: ${{ github.base_ref == 'test' && contains(github.event.pull_request.labels.*.name, 'automerge') }}
+    # Yalnız dev otomatik merge edilir; test ve main elle.
+    if: ${{ github.base_ref == 'dev' && contains(github.event.pull_request.labels.*.name, 'automerge') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
