@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { formatDate, todayIso } from '@/shared/lib/date';
 import { Button, radius, spacing, Text, useTheme } from '@/shared/ui';
@@ -28,7 +28,16 @@ export function WarrantyDetailScreen({ id }: { id: string }) {
 
   if (warranty === undefined) return null;
   if (warranty === null) {
-    return <Text style={styles.content}>Bu kayıt bulunamadı.</Text>;
+    return (
+      <View style={[styles.screen, styles.content, { backgroundColor: theme.background }]}>
+        <Text>Bu kayıt bulunamadı. Silinmiş olabilir.</Text>
+        <Button
+          kind="plain"
+          title="Listeye dön"
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        />
+      </View>
+    );
   }
 
   const status = getStatus(warranty.expiresOn, todayIso());
@@ -85,6 +94,7 @@ export function WarrantyDetailScreen({ id }: { id: string }) {
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1 },
   content: { padding: spacing.md, gap: spacing.md },
   photo: { height: 360, borderRadius: radius.md },
 });
