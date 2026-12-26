@@ -56,7 +56,7 @@ export function WarrantyDetailScreen({ id }: { id: string }) {
       <Text variant="title">{warranty.name}</Text>
       <Text>{statusLabel(getStatus(warranty.expiresOn, todayIso()))}</Text>
       <Text tone="muted">
-        {`Alış: ${formatDate(warranty.purchasedOn)}\nBitiş: ${formatDate(warranty.expiresOn)}`}
+        {`Alış: ${formatDate(warranty.purchasedOn)}\nBitiş: ${formatDate(warranty.expiresOn)}\nSüre: ${warranty.months} ay`}
         {warranty.store ? `\nMağaza: ${warranty.store}` : ''}
       </Text>
       {photo ? (
