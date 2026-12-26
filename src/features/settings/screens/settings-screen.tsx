@@ -65,6 +65,9 @@ export function SettingsScreen() {
         <Text variant="heading" accessibilityRole="header">
           Gizlilik
         </Text>
+        <Text variant="caption" tone="muted">
+          Kayıtların yalnız bu telefonda durur. Uygulamayı silersen kayıtların da silinir.
+        </Text>
         <Button
           kind="plain"
           title="Reklam gizliliği"
