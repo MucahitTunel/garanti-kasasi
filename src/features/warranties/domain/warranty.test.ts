@@ -1,4 +1,10 @@
-import { canAddWarranty, FREE_WARRANTY_LIMIT, getStatus, parseDraft } from './warranty';
+import {
+  canAddWarranty,
+  FREE_WARRANTY_LIMIT,
+  getStatus,
+  parseDraft,
+  previewExpiry,
+} from './warranty';
 
 const valid = { name: ' Kulaklık ', store: ' ', purchasedOn: '2026-12-26', months: '24' };
 
@@ -34,4 +40,15 @@ test('ücretsiz sınır yalnızca Pro olmayan kullanıcıya uygulanır', () => {
   expect(canAddWarranty(FREE_WARRANTY_LIMIT - 1, false)).toBe(true);
   expect(canAddWarranty(FREE_WARRANTY_LIMIT, false)).toBe(false);
   expect(canAddWarranty(FREE_WARRANTY_LIMIT, true)).toBe(true);
+});
+
+test('bitiş tarihini ürün adı yazılmadan da hesaplar', () => {
+  expect(previewExpiry({ purchasedOn: '2026-12-26', months: '24' })).toBe('2028-12-26');
+});
+
+test.each([
+  ['26/12/2026', '24'],
+  ['2026-12-26', ''],
+])('tarih %s, süre "%s" iken bitiş tarihi yoktur', (purchasedOn, months) => {
+  expect(previewExpiry({ purchasedOn, months })).toBeNull();
 });
