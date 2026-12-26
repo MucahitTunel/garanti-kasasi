@@ -5,11 +5,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AdBanner } from '@/features/ads';
 import { showPaywall, usePro } from '@/features/purchases';
+import { todayIso } from '@/shared/lib/date';
 import { Button, spacing, Text, useTheme } from '@/shared/ui';
 
 import { WarrantyRow } from '../components/warranty-row';
 import { countWarranties } from '../data/warranty-repository';
 import { canAddWarranty } from '../domain/warranty';
+import { summarize } from '../domain/warranty-summary';
 import { useWarranties } from '../hooks/use-warranties';
 
 export function WarrantyListScreen() {
@@ -18,6 +20,7 @@ export function WarrantyListScreen() {
   const theme = useTheme();
   const { isPro } = usePro();
   const { items, status } = useWarranties();
+  const summary = summarize(items, todayIso());
 
   async function onAdd() {
     if (canAddWarranty(await countWarranties(db), isPro) || (await showPaywall())) {
@@ -33,9 +36,16 @@ export function WarrantyListScreen() {
         renderItem={({ item }) => <WarrantyRow warranty={item} />}
         contentContainerStyle={styles.list}
         ListHeaderComponent={
-          <Text variant="title" accessibilityRole="header">
-            Garantilerim
-          </Text>
+          <View style={styles.header}>
+            <Text variant="title" accessibilityRole="header">
+              Garantilerim
+            </Text>
+            {items.length > 0 ? (
+              <Text variant="caption" tone="muted">
+                {`${items.length} kayıt · ${summary.active + summary.expiring} geçerli · ${summary.expired} süresi dolmuş`}
+              </Text>
+            ) : null}
+          </View>
         }
         ListEmptyComponent={
           status === 'loading' ? undefined : (
@@ -58,5 +68,6 @@ export function WarrantyListScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   list: { padding: spacing.md, gap: spacing.sm, flexGrow: 1 },
+  header: { gap: spacing.xs },
   footer: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
 });
