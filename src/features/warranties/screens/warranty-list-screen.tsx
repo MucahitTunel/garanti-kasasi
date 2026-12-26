@@ -42,7 +42,7 @@ export function WarrantyListScreen() {
             </Text>
             {items.length > 0 ? (
               <Text variant="caption" tone="muted">
-                {`${items.length} ürün · ${summary.active + summary.expiring} garantide · ${summary.expired} süresi dolmuş`}
+                {`${items.length} ürün · ${summary.active + summary.expiring} garantide${summary.expired > 0 ? ` · ${summary.expired} süresi dolmuş` : ''}`}
               </Text>
             ) : null}
             {summary.expiring > 0 ? (
@@ -57,7 +57,7 @@ export function WarrantyListScreen() {
             <Text tone="muted">
               {status === 'error'
                 ? 'Kayıtlar okunamadı. Uygulamayı kapatıp yeniden aç.'
-                : 'Henüz kayıt yok. İlk ürününü ekle, süresi bitmeden haber verelim.'}
+                : 'Henüz kayıt yok. Fişini ekle, garantin bitmeden haber verelim.'}
             </Text>
           )
         }
