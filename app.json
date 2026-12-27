@@ -12,7 +12,7 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
-      "bundleIdentifier": "com.garantikasasi.app.dev"
+      "bundleIdentifier": "com.garantikasasi.mobile.dev"
     },
     "android": {
       "adaptiveIcon": {
