@@ -33,6 +33,15 @@ jobs:
       platform: android
       profile: production
 
+  # Build çıktıysa test kanalına gider; kullanıcıya yayın Play Console'dan elle yapılır.
+  submit:
+    name: Play Internal testing
+    needs: [build]
+    type: submit
+    params:
+      build_id: ${{ needs.build.outputs.build_id }}
+      profile: production
+
   update:
     name: OTA (production)
     needs: [find_build]
