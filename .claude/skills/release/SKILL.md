@@ -16,7 +16,7 @@ Yeni build'i zorlamak için `app.json` içindeki `version`'ı artır; sürüm fi
 
 ## Sürüm çıkar
 
-1. `test`'in son commit'inde Preview workflow'u yeşil olmalı. Maestro'yu kurulu preview uygulamasında yerelde çalıştır: `maestro test .maestro`.
+1. Preview otomatik çalışmaz. Cihazda denenecekse kullanıcıya sor, sonra `npx eas-cli@latest workflow:run .eas/workflows/preview-android.yml --ref test` (native değişiklik varsa build, yoksa OTA). Maestro'yu kurulu preview uygulamasında yerelde çalıştır: `maestro test .maestro`.
 2. Mağazaya yeni sürüm gidecekse `feat` için minör, `fix` için yama artır (`chore/release-x-y-z` → `dev` PR'ı, sonra `dev` → `test`).
 3. `open-pr` ile `test` → `main` PR'ı aç. Gövdeye build mi OTA mı çıkacağını yaz. **Merge'i kullanıcı yapar.**
 4. Build çıktıysa Play Internal testing'e ve TestFlight'a kendiliğinden gider. Gönderim adımı hata verirse elle: Android `npx eas-cli@latest workflow:run .eas/workflows/submit-android.yml` (ilk Play yüklemesi elle yapılır), iOS `.eas/workflows/submit-ios.yml` (TestFlight).

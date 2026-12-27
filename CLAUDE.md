@@ -33,7 +33,7 @@ Expo işi varsa önce `expo:expo-overview`. Routing için `expo:expo-router` ge�
 
 ## Değişmez kurallar
 
-- `main`, `test` ve `dev`'e doğrudan commit veya push yok. Akış: `feat/*` → PR → `dev` → PR → `test` → PR → `main`. `dev`'e merge EAS'ı çalıştırmaz; `test` preview, `main` production üretir.
+- `main`, `test` ve `dev`'e doğrudan commit veya push yok. Akış: `feat/*` → PR → `dev` → PR → `test` → PR → `main`. `dev` ve `test`'e merge EAS'ı çalıştırmaz; preview elle başlatılır, `main` production üretir.
 - Commit ve PR metinlerinde yapay zeka imzası yok (`Co-Authored-By`, `Generated with`, oturum linki). Hook ve CI reddeder; `--no-verify` kullanma.
 - `ios/` ve `android/` üretilir; elle düzenlenmez.
 - Paketleri `npx expo install` ile ekle. Native paket eklemek yeni build demektir; PR'da belirt.

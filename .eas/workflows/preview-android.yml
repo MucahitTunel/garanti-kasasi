@@ -1,8 +1,9 @@
 name: Preview (Android)
 
+# Elle başlatılır; test'e merge bunu çalıştırmaz:
+#   npx eas-cli@latest workflow:run .eas/workflows/preview-android.yml --ref test
 on:
-  push:
-    branches: ['test']
+  workflow_dispatch: {}
 
 concurrency:
   group: preview-android
