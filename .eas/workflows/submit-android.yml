@@ -1,6 +1,6 @@
 name: Google Play gönder (Android)
 
-# İlk yükleme Play Console'dan elle yapılır, sonrası buradan.
+# Yedek: production-android.yml zaten gönderir. O adım hata verirse aynı build'i buradan gönder.
 on:
   workflow_dispatch: {}
 

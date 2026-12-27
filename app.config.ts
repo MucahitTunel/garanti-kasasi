@@ -1,9 +1,14 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
+import skAdNetworkItems from './skadnetwork-ids.json';
+
 type Variant = 'development' | 'preview' | 'production';
 
-/** Mağazaya ilk yüklemeden sonra DEĞİŞTİRİLEMEZ. */
-const BASE_ID = 'com.garantikasasi.app';
+/** Mağazaya ilk yüklemeden sonra DEĞİŞTİRİLEMEZ. iOS'ta `.app` kimliği alınmış olduğu için ayrı. */
+const BASE_ID = {
+  android: 'com.garantikasasi.app',
+  ios: 'com.garantikasasi.mobile',
+};
 
 /** Google'ın herkese açık örnek AdMob uygulama kimlikleri; yalnızca production dışında kullanılır. */
 const SAMPLE_ADMOB = {
@@ -47,8 +52,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     name,
     slug: config.slug ?? 'garanti-kasasi',
     scheme: variant === 'production' ? 'garantikasasi' : `garantikasasi-${variant}`,
-    ios: { ...config.ios, bundleIdentifier: BASE_ID + suffix },
-    android: { ...config.android, package: BASE_ID + suffix },
+    ios: { ...config.ios, bundleIdentifier: BASE_ID.ios + suffix },
+    android: { ...config.android, package: BASE_ID.android + suffix },
     plugins: [
       ...(config.plugins ?? []),
       [
@@ -58,6 +63,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           iosAppId: admobId(variant, 'ios'),
           // SDK, kullanıcı rızası alınmadan ölçüme başlamasın.
           delayAppMeasurementInit: true,
+          // iOS reklam ölçümü. Kaynak: developers.google.com/admob/ios/3p-skadnetworks
+          skAdNetworkItems,
           userTrackingUsageDescription:
             'Bu izin, sana daha ilgili reklamlar gösterebilmek için kullanılır.',
         },

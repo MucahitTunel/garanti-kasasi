@@ -1,0 +1,23 @@
+name: App Store Connect gönder (iOS)
+
+# Yedek: production-ios.yml zaten gönderir. O adım hata verirse aynı build'i buradan TestFlight'a yükle. App Store incelemesine App Store Connect'ten elle gönderilir.
+# Gerekenler: eas.json > submit.production.ios.ascAppId ve EAS'ta kayıtlı App Store Connect API anahtarı.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  latest:
+    name: Son production build
+    type: get-build
+    params:
+      platform: ios
+      profile: production
+
+  submit:
+    name: TestFlight
+    needs: [latest]
+    if: ${{ needs.latest.outputs.build_id }}
+    type: submit
+    params:
+      build_id: ${{ needs.latest.outputs.build_id }}
+      profile: production

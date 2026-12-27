@@ -1,10 +1,8 @@
 name: Production (iOS)
 
-# Apple Developer hesabı ve imzalama hazır olunca workflow_dispatch yerine şunu yaz:
-#   push:
-#     branches: ['main']
 on:
-  workflow_dispatch: {}
+  push:
+    branches: ['main']
 
 # Yarıda kesilen yayın olmasın: sıradaki bekler.
 concurrency:
@@ -33,6 +31,15 @@ jobs:
     type: build
     params:
       platform: ios
+      profile: production
+
+  # Build çıktıysa TestFlight'a gider; App Store incelemesine elle gönderilir.
+  submit:
+    name: TestFlight
+    needs: [build]
+    type: submit
+    params:
+      build_id: ${{ needs.build.outputs.build_id }}
       profile: production
 
   update:
