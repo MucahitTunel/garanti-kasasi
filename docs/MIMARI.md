@@ -53,13 +53,13 @@ src/
 
 ## Ortamlar
 
-|            | development | preview        | production      |
-| ---------- | ----------- | -------------- | --------------- |
-| Tetikleyen | elle        | `test`'e merge | `main`'e merge  |
-| Paket eki  | `.dev`      | `.preview`     | yok             |
-| Dağıtım    | dev client  | APK, link ile  | AAB, mağaza     |
-| RevenueCat | Test Store  | isteğe bağlı   | mağaza anahtarı |
-| AdMob      | test        | test           | gerçek          |
+|            | development | preview       | production      |
+| ---------- | ----------- | ------------- | --------------- |
+| Tetikleyen | elle        | elle          | `main`'e merge  |
+| Paket eki  | `.dev`      | `.preview`    | yok             |
+| Dağıtım    | dev client  | APK, link ile | AAB, mağaza     |
+| RevenueCat | Test Store  | isteğe bağlı  | mağaza anahtarı |
+| AdMob      | test        | test          | gerçek          |
 
 Paket ekleri sayesinde üçü aynı telefonda yan yana durur.
 
@@ -67,7 +67,7 @@ Paket ekleri sayesinde üçü aynı telefonda yan yana durur.
 
 ```
 feat/* ──PR──> Policy + Quality ──> AI Review ──squash──> dev ───> EAS çalışmaz, yerelde denenir
-dev ────PR──> aynı kontroller ─────> senin kararın ─merge─> test ──> preview build / OTA
+dev ────PR──> aynı kontroller ─────> senin kararın ─merge─> test ──> preview elle başlatılır
 test ───PR──> aynı kontroller ─────> senin onayın ─merge──> main ──> production build / OTA
 ```
 

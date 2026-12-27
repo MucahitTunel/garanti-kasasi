@@ -1,8 +1,6 @@
 name: Preview (iOS)
 
-# Apple Developer hesabı ve imzalama hazır olunca workflow_dispatch yerine şunu yaz:
-#   push:
-#     branches: ['test']
+# Elle başlatılır. Kayıtlı test cihazı ister; ilk sürümler TestFlight'ta denenir.
 on:
   workflow_dispatch: {}
 

@@ -8,11 +8,13 @@ description: Kontrolleri çalıştırıp GitHub PR'ı açar. Kullanıcı "PR aç
 ## Hedef dal
 
 - `feat/*`, `fix/*`, `chore/*` → `dev`, squash merge. EAS çalışmaz.
-- `dev` → `test`, **merge commit**. Başlık: `chore(release): dev → test`. Preview build'i veya OTA'yı başlatır.
+- `dev` → `test`, **merge commit**. Başlık: `chore(release): dev → test`. EAS çalışmaz; preview gerekirse elle başlatılır (`release` skill'i).
 - `test` → `main`, **merge commit**. Kalıcı dallar arasında squash yapma; dallar birbirinden kopar. Başlık: `chore(release): X.Y.Z`. Önce `release` skill'ini oku.
 - `hotfix/*` → `main`. Merge sonrası aynı düzeltme için `main` → `fix/geri-tasi-...` → `dev` PR'ı aç.
 
 ## Adımlar
+
+`dev` → `test` için `npm run pr:test`, `test` → `main` için `npm run pr:main` yeter; başlığı ve iş listesini kendisi yazar. Aşağıdaki adımlar diğer dallar içindir.
 
 1. `npm run verify` geçmeli.
 2. `git fetch origin`, hedef dalla çakışma varsa çöz.

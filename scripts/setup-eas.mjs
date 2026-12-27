@@ -35,10 +35,18 @@ for (const environment of ['development', 'preview', 'production']) {
 // Bunların hepsi uygulamanın içinde zaten görünen herkese açık kimliklerdir; gizli anahtar değil.
 const optional = [
   ['development', 'EXPO_PUBLIC_RC_ANDROID_KEY', 'RevenueCat Test Store (test_...)'],
+  ['development', 'EXPO_PUBLIC_RC_IOS_KEY', 'RevenueCat Test Store, iOS (test_...)'],
   ['preview', 'EXPO_PUBLIC_RC_ANDROID_KEY', 'RevenueCat Android, preview uygulaması (goog_...)'],
   ['production', 'EXPO_PUBLIC_RC_ANDROID_KEY', 'RevenueCat Android (goog_...)'],
   ['production', 'ADMOB_ANDROID_APP_ID', 'AdMob Android uygulama kimliği (ca-app-pub-...~...)'],
-  ['production', 'EXPO_PUBLIC_ADMOB_BANNER_ANDROID', 'AdMob banner birimi (ca-app-pub-.../...)'],
+  [
+    'production',
+    'EXPO_PUBLIC_ADMOB_BANNER_ANDROID',
+    'AdMob Android banner birimi (ca-app-pub-.../...)',
+  ],
+  ['production', 'EXPO_PUBLIC_RC_IOS_KEY', 'RevenueCat iOS (appl_...)'],
+  ['production', 'ADMOB_IOS_APP_ID', 'AdMob iOS uygulama kimliği (ca-app-pub-...~...)'],
+  ['production', 'EXPO_PUBLIC_ADMOB_BANNER_IOS', 'AdMob iOS banner birimi (ca-app-pub-.../...)'],
 ];
 
 const rl = createInterface({ input: process.stdin, output: process.stdout });
