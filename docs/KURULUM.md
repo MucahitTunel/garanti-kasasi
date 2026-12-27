@@ -57,7 +57,7 @@ Kendi PR'ını onaylayamazsın; 1 onayı AI Review'un botu verir. Onu kaldırır
 ## 3. Expo
 
 1. expo.dev > proje > Settings > GitHub: repoyu bağla. `.eas/workflows` bundan sonra push ile tetiklenir.
-2. `test` dalına ilk merge preview build'i, `main`'e ilk merge production build'i başlatır.
+2. `main`'e ilk merge production build'i başlatır. Preview elle başlatılır: `npx eas-cli@latest workflow:run .eas/workflows/preview-android.yml --ref test`.
 3. Production build, `ADMOB_ANDROID_APP_ID` yoksa bilerek hata verir.
 
 ## 4. RevenueCat
