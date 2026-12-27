@@ -68,6 +68,8 @@
     "format:check": "prettier --check .",
     "doctor": "npx --yes expo-doctor@latest",
     "verify": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "pr:test": "node scripts/open-release-pr.mjs test",
+    "pr:main": "node scripts/open-release-pr.mjs main",
     "setup:skills": "node scripts/setup-skills.mjs",
     "setup:eas": "node scripts/setup-eas.mjs",
     "prepare": "husky || true"
